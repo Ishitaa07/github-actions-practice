@@ -1,0 +1,18 @@
+#Goal of workflow: Whenever someone changes the python code, the linter will check the whether the syntax, formatt, indentation (Linting) is correct. 
+name: Auto Linter
+
+on:
+  push:
+    paths: "*.py"
+
+jobs:
+  code-linter:
+    runs-on: ubuntu-latest
+    steps:
+      #this step will automatically clone the code of the current branch into the runner
+      - name: Checkout/Clone the code
+        uses: actions/checkout@v7
+      #this step will install the linting tool
+      - name: Install Linter
+        runs: pip install ruff
+
